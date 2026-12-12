@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatti — TastoVivo Bolzano</title>
+  <meta name="description" content="Richiedi un preventivo per riparazione, noleggio, acquisto di una macchina nel negozio o altre domande al laboratorio TastoVivo di Bolzano.">
+  <meta property="og:title" content="Contatti — TastoVivo Bolzano">
+  <meta property="og:description" content="Scegli il tipo di richiesta e scrivici: rispondiamo personalmente dal laboratorio di Bolzano.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+  <div class="site-shell">
+    <header class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-heading">
+            <img src="assets/LOGO.png" alt="" width="38" height="38" class="brand-logo">
+            <span class="brand-name">TastoVivo</span>
+          </span>
+          <span class="brand-tagline">
+            <span>Macchine da scrivere</span>
+            <span class="brand-sep" aria-hidden="true">-</span>
+            <span>Restauro e noleggio</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Apri o chiudi il menu di navigazione"
+        >
+          <span>Menu</span>
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav id="site-nav" class="sidebar-nav" aria-label="Navigazione principale">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="servizi.html" class="nav-link">Servizi</a></li>
+          <li><a href="negozio.html" class="nav-link">Negozio</a></li>
+          <li><a href="laboratorio.html" class="nav-link">Il laboratorio</a></li>
+          <li><a href="contatti.html" class="nav-link is-active" aria-current="page">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Bolzano, BZ<br>Via dei Martelletti 14</p>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+      <section class="section page-intro" aria-labelledby="contatti-title">
+        <div class="page-intro-inner">
+          <h1 id="contatti-title" class="page-title">Scegli cosa ti serve e scrivici.</h1>
+          <p class="page-intro-summary">
+            Rispondiamo personalmente dal laboratorio di Bolzano. Seleziona il modulo pi&ugrave; adatto alla tua
+            richiesta cos&igrave; abbiamo subito le informazioni giuste per darti una risposta concreta.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Moduli di contatto e recapiti">
+        <div class="section-grid">
+          <div class="grid-cell">
+            <h2>Come funziona il primo contatto.</h2>
+            <p class="section-lead">
+              Non abbiamo un negozio con vetrina in centro: riceviamo su appuntamento in zona industriale a Bolzano
+              per dedicare tempo vero a ogni macchina.
+            </p>
+
+            <dl class="contact-meta">
+              <div class="detail-row">
+                <dt>Dove siamo</dt>
+                <dd>Bolzano, zona industriale (riceviamo solo su appuntamento)</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Prima di venire</dt>
+                <dd>Per riparazioni e restauri allega sempre qualche foto nitida della macchina: ci aiuta a valutare tempi e convenienza fin da subito.</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Recapiti diretti</dt>
+                <dd>[Da completare: email, telefono e indicazioni stradali]</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="grid-cell contact-forms-cell">
+            <div class="contact-tabs" role="tablist" aria-label="Tipo di richiesta">
+              <button
+                type="button"
+                id="tab-riparazione"
+                class="contact-tab is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-riparazione"
+                tabindex="0"
+                data-tab="riparazione"
+              >
+                Riparazione
+              </button>
+              <button
+                type="button"
+                id="tab-noleggio"
+                class="contact-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-noleggio"
+                tabindex="-1"
+                data-tab="noleggio"
+              >
+                Noleggio
+              </button>
+              <button
+                type="button"
+                id="tab-vendita"
+                class="contact-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-vendita"
+                tabindex="-1"
+                data-tab="vendita"
+              >
+                Acquisto
+              </button>
+              <button
+                type="button"
+                id="tab-domande"
+                class="contact-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-domande"
+                tabindex="-1"
+                data-tab="domande"
+              >
+                Altre domande
+              </button>
+            </div>
+
+            <!-- Form 1: Riparazione (con allegati foto) -->
+            <div id="panel-riparazione" class="contact-panel" role="tabpanel" aria-labelledby="tab-riparazione">
+              <p class="panel-intro">
+                Descrivici il problema e allega qualche foto nitida (tastiera, carrello e eventuali punti danneggiati).
+              </p>
+              <form class="contact-form js-contact-form" method="POST" enctype="multipart/form-data" novalidate>
+                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Riparazione">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_autoresponse" value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto la tua richiesta di riparazione (e le eventuali foto allegate). Valuteremo il modello e ti risponderemo personalmente dal laboratorio di Bolzano al più presto.">
+                <input type="hidden" name="Servizio" value="Riparazione">
+                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="rip-nome">Nome</label>
+                    <input id="rip-nome" name="Nome" type="text" autocomplete="name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="rip-email">Email</label>
+                    <input id="rip-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="rip-tel">Telefono (opzionale)</label>
+                    <input id="rip-tel" name="Telefono" type="tel" autocomplete="tel">
+                  </div>
+                  <div class="form-field">
+                    <label for="rip-modello">Modello macchina</label>
+                    <input id="rip-modello" name="Modello" type="text" placeholder="Es. Olivetti Lettera 22" required>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="rip-foto">Allega foto della macchina (max 3 foto, 5 MB totali)</label>
+                  <div class="file-upload-field">
+                    <input
+                      id="rip-foto"
+                      name="attachment"
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      class="file-input"
+                    >
+                    <p id="rip-foto-info" class="file-upload-info">Nessuna foto selezionata (JPG, PNG, WebP).</p>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="rip-messaggio">Descrizione del problema o richieste</label>
+                  <textarea id="rip-messaggio" name="Descrizione problema" rows="4" required></textarea>
+                </div>
+
+                <div class="form-consent">
+                  <input id="rip-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
+                  <label for="rip-privacy">
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Invia richiesta riparazione</button>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <!-- Form 2: Noleggio (con periodo di noleggio) -->
+            <div id="panel-noleggio" class="contact-panel" role="tabpanel" aria-labelledby="tab-noleggio" hidden>
+              <p class="panel-intro">
+                Indicaci le date e il contesto (set fotografico, evento, vetrina o scrittura offline) per verificare la disponibilit&agrave;.
+              </p>
+              <form class="contact-form js-contact-form" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Noleggio">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_autoresponse" value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto la tua richiesta di noleggio. Verifichiamo la disponibilità delle macchine per le date indicate e ti rispondiamo al più presto dal laboratorio di Bolzano.">
+                <input type="hidden" name="Servizio" value="Noleggio">
+                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="nol-nome">Nome</label>
+                    <input id="nol-nome" name="Nome" type="text" autocomplete="name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="nol-email">Email</label>
+                    <input id="nol-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="nol-inizio">Dal</label>
+                    <input id="nol-inizio" name="Inizio noleggio" type="date" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="nol-fine">Al</label>
+                    <input id="nol-fine" name="Fine noleggio" type="date" required>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="nol-tel">Telefono (opzionale)</label>
+                  <input id="nol-tel" name="Telefono" type="tel" autocomplete="tel">
+                </div>
+
+                <div class="form-field">
+                  <label for="nol-messaggio">Richiesta e contesto d&rsquo;uso</label>
+                  <textarea id="nol-messaggio" name="Richiesta noleggio" rows="4" required></textarea>
+                </div>
+
+                <div class="form-consent">
+                  <input id="nol-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
+                  <label for="nol-privacy">
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Richiedi disponibilit&agrave;</button>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <!-- Form 3: Acquisto (selezione dinamica prodotto nel Negozio) -->
+            <div id="panel-vendita" class="contact-panel" role="tabpanel" aria-labelledby="tab-vendita" hidden>
+              <p class="panel-intro">
+                Seleziona la macchina dal nostro negozio per chiedere informazioni, foto extra o fissare una prova in laboratorio.
+              </p>
+              <form class="contact-form js-contact-form" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Acquisto Negozio">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_autoresponse" value="Grazie per il tuo interesse! Abbiamo ricevuto la tua richiesta sul pezzo in negozio e ti risponderemo personalmente dal laboratorio di Bolzano con tutti i dettagli.">
+                <input type="hidden" name="Servizio" value="Acquisto prodotto in negozio">
+                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="acq-nome">Nome</label>
+                    <input id="acq-nome" name="Nome" type="text" autocomplete="name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="acq-email">Email</label>
+                    <input id="acq-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="acquisto-prodotto">Prodotto in negozio</label>
+                  <select id="acquisto-prodotto" name="Prodotto selezionato" required>
+                    <option value="">Caricamento prodotti in negozio...</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="acq-tel">Telefono (opzionale)</label>
+                  <input id="acq-tel" name="Telefono" type="tel" autocomplete="tel">
+                </div>
+
+                <div class="form-field">
+                  <label for="acq-messaggio">Messaggio o domande</label>
+                  <textarea id="acq-messaggio" name="Messaggio" rows="4" required></textarea>
+                </div>
+
+                <div class="form-consent">
+                  <input id="acq-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
+                  <label for="acq-privacy">
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Chiedi informazioni</button>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <!-- Form 4: Altre domande / richieste particolari -->
+            <div id="panel-domande" class="contact-panel" role="tabpanel" aria-labelledby="tab-domande" hidden>
+              <p class="panel-intro panel-intro-lead">
+                Hai richieste o domande particolari? Non esitare! Scrivici liberamente qui sotto.
+              </p>
+              <form class="contact-form js-contact-form" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Generica">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_autoresponse" value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto il tuo messaggio e ti risponderemo personalmente dal laboratorio di Bolzano al più presto.">
+                <input type="hidden" name="Servizio" value="Richiesta generica">
+                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="gen-nome">Nome</label>
+                    <input id="gen-nome" name="Nome" type="text" autocomplete="name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="gen-email">Email</label>
+                    <input id="gen-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="gen-oggetto">Oggetto (opzionale)</label>
+                  <input id="gen-oggetto" name="Oggetto" type="text">
+                </div>
+
+                <div class="form-field">
+                  <label for="gen-messaggio">Messaggio</label>
+                  <textarea id="gen-messaggio" name="Messaggio" rows="4" required></textarea>
+                </div>
+
+                <div class="form-consent">
+                  <input id="gen-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
+                  <label for="gen-privacy">
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Invia messaggio</button>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p>TastoVivo &middot; Bolzano, BZ &middot; <a href="privacy.html" class="inline-link">Privacy</a> &middot; (SITO TEST, NON UTILIZZATO A SCOPI COMMERCIALI)</p>
+          <a href="index.html" class="footer-link">&larr; Torna alla Home</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

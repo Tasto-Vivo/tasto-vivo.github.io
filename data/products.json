@@ -1,0 +1,138 @@
+[
+  {
+    "id": "olivetti-lettera-22-rossa",
+    "title": "Olivetti Lettera 22",
+    "year": "Anni '50",
+    "price": "€ 290",
+    "status": "disponibile",
+    "shortDescription": "Portatile compatta revisionata al banco, battuta leggera e regolare con nastro nuovo montato.",
+    "description": "Esemplare originale anni '50 completamente smontato, sgrassato e registrato in laboratorio. Meccanica fluida su tutta la tastiera, ritorno carrello netto e campanello funzionante. Ideale sia per scrittura quotidiana sia per collezionismo.",
+    "details": [
+      "Tastiera italiana QZERTY",
+      "Rullo platen in buono stato con presa regolare del foglio",
+      "Nastro bicolore nero/rosso nuovo",
+      "Valigetta originale inclusa"
+    ],
+    "image": "assets/placeholder-vendita-1.svg",
+    "imageAlt": "Olivetti Lettera 22 meccanica revisionata pronta alla scrittura"
+  },
+  {
+    "id": "olivetti-lettera-32-azzurra",
+    "title": "Olivetti Lettera 32",
+    "year": "Anni '60",
+    "price": "€ 260",
+    "status": "disponibile",
+    "shortDescription": "Classica portatile da viaggio, meccanica solida e scorrevole, collaudata su foglio.",
+    "description": "Revisionata integralmente al banco con pulizia dei pettini e taratura delle molle principali. Carrozzeria con lievi segni del tempo coerenti con l'età, meccanicamente pronta a scrivere pagine lunghe senza impuntamenti.",
+    "details": [
+      "Tastiera italiana QZERTY",
+      "Allineamento caratteri registrato",
+      "Nastro nero nuovo montato",
+      "Custodia rigida con cerniera revisionata"
+    ],
+    "image": "assets/placeholder-vendita-2.svg",
+    "imageAlt": "Olivetti Lettera 32 con prova di scrittura e nastro nuovo"
+  },
+  {
+    "id": "olympia-sm3",
+    "title": "Olympia SM3",
+    "year": "Anni '50",
+    "price": "€ 340",
+    "status": "disponibile",
+    "shortDescription": "Semi-portatile tedesca dalla meccanica precisissima, adatta a chi scrive molto.",
+    "description": "Una delle macchine meccaniche più apprezzate per costanza di battuta e robustezza del telaio. Sospensioni in gomma sostituite, scorrimento carrello silenzioso e leve completamente libere.",
+    "details": [
+      "Tastiera QWERTZ tedesca",
+      "Piedini e tamponi telaio rinnovati",
+      "Nastro nuovo su bobine metalliche",
+      "Valigia originale rigida"
+    ],
+    "image": "assets/riparazione-main.jpg",
+    "imageAlt": "Macchina da scrivere meccanica Olympia SM3 revisionata"
+  },
+  {
+    "id": "olivetti-studio-44",
+    "title": "Olivetti Studio 44",
+    "year": "Anni '50",
+    "price": "€ 320",
+    "status": "riservata",
+    "shortDescription": "Semi-portatile da scrivania stabile e pesante, pensata per sessioni lunghe.",
+    "description": "Più massiccia della Lettera 22 ma molto più stabile sul tavolo. Revisionata al banco con pulizia completa del segmento martelletti, regolazione interlinea e controllo tabulatore.",
+    "details": [
+      "Tastiera italiana QZERTY",
+      "Tabulatore meccanico funzionante",
+      "Nastro nuovo nero/rosso",
+      "Valigetta rigida da trasporto"
+    ],
+    "image": "assets/placeholder-vendita-1.svg",
+    "imageAlt": "Olivetti Studio 44 da scrivania in finitura d'epoca"
+  },
+  {
+    "id": "olympia-sm9",
+    "title": "Olympia SM9",
+    "year": "Anni '60",
+    "price": "€ 380",
+    "status": "disponibile",
+    "shortDescription": "Macchina da lavoro affidabile, tasto leggero e precisione tedesca sul carrello.",
+    "description": "Modello di riferimento per chi cerca una macchina meccanica da usare tutti i giorni. Carrello fluido, selettore durezza tasti attivo e carattere pulito su tutta la riga.",
+    "details": [
+      "Tastiera QWERTZ",
+      "Selettore tensione tasti calibrato",
+      "Nastro fresco incluso",
+      "Custodia originale con maniglia sana"
+    ],
+    "image": "assets/placeholder-vendita-2.svg",
+    "imageAlt": "Olympia SM9 revisionata e collaudata in laboratorio"
+  },
+  {
+    "id": "adler-tippa",
+    "title": "Adler Tippa",
+    "year": "Anni '60",
+    "price": "€ 240",
+    "status": "venduta",
+    "shortDescription": "Ultraportatile dal profilo sottile, ideale per piccoli spazi e scrittura veloce.",
+    "description": "Revisionata completamente in laboratorio, pronta a scrivere con tocco secco e preciso. Esemplare già consegnato — lasciata nel negozio come riferimento dei modelli che trattiamo.",
+    "details": [
+      "Profilo ultracompatto",
+      "Tastiera QWERTZ",
+      "Nastro nuovo montato",
+      "Coperchio rigido originale"
+    ],
+    "image": "assets/riparazione-detail.jpg",
+    "imageAlt": "Adler Tippa ultraportatile d'epoca"
+  },
+  {
+    "id": "olivetti-valentine",
+    "title": "Olivetti Valentine",
+    "year": "Fine anni '60",
+    "price": "Su richiesta",
+    "status": "disponibile",
+    "shortDescription": "Icona del design italiano firmata Sottsass, meccanica revisionata e collaudata.",
+    "description": "Meccanica derivata dalla Lettera 32 alloggiata nell'inconfondibile scocca rossa con secchiello originale. Controllata integralmente al banco per garantirne non solo l'estetica ma anche una battuta regolare.",
+    "details": [
+      "Tastiera italiana QZERTY",
+      "Custodia a secchiello originale con cinghie integre",
+      "Meccanica pulita e registrata",
+      "Nastro nuovo incluso"
+    ],
+    "image": "assets/hero-lettera-22.jpg",
+    "imageAlt": "Olivetti Valentine rossa revisionata"
+  },
+  {
+    "id": "hermes-baby",
+    "title": "Hermes Baby",
+    "year": "Anni '50",
+    "price": "€ 310",
+    "status": "disponibile",
+    "shortDescription": "Compatta svizzera leggerissima, celebre tra viaggiatori e scrittori.",
+    "description": "Esemplare svizzero revisionato con cura, perfetto per chi cerca ingombro minimo e precisione meccanica. Carrello e leve di ritorno completamente tarati, pronta per partire.",
+    "details": [
+      "Peso ridotto e coperchio metallico",
+      "Tastiera QWERTZ svizzera",
+      "Battuta pulita verificata su foglio",
+      "Nastro nuovo montato"
+    ],
+    "image": "assets/noleggio-wide.jpg",
+    "imageAlt": "Macchina da scrivere compatta Hermes Baby"
+  }
+]

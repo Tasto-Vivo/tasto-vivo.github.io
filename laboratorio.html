@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il laboratorio — TastoVivo Bolzano</title>
+  <meta name="description" content="Entra nel laboratorio TastoVivo in zona industriale a Bolzano: il banco da lavoro, gli attrezzi, i ricambi d'epoca e il nostro metodo artigianale.">
+  <meta property="og:title" content="Il laboratorio — TastoVivo Bolzano">
+  <meta property="og:description" content="Non un negozio con vetrina, ma un vero banco da lavoro a Bolzano dedicato alle macchine da scrivere meccaniche. Su appuntamento.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+  <div class="site-shell">
+    <header class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-heading">
+            <img src="assets/LOGO.png" alt="" width="38" height="38" class="brand-logo">
+            <span class="brand-name">TastoVivo</span>
+          </span>
+          <span class="brand-tagline">
+            <span>Macchine da scrivere</span>
+            <span class="brand-sep" aria-hidden="true">-</span>
+            <span>Restauro e noleggio</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Apri o chiudi il menu di navigazione"
+        >
+          <span>Menu</span>
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav id="site-nav" class="sidebar-nav" aria-label="Navigazione principale">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="servizi.html" class="nav-link">Servizi</a></li>
+          <li><a href="negozio.html" class="nav-link">Negozio</a></li>
+          <li><a href="laboratorio.html" class="nav-link is-active" aria-current="page">Il laboratorio</a></li>
+          <li><a href="contatti.html" class="nav-link">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Bolzano, BZ<br>Via dei Martelletti 14</p>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+      <!-- Capitolo 1: Apertura editoriale centrata + vista d'insieme -->
+      <section class="section page-intro" aria-labelledby="lab-page-title">
+        <div class="page-intro-inner">
+          <h1 id="lab-page-title" class="page-title">Dove tutto accade</h1>
+          <p class="page-intro-summary">
+            Lavoriamo in zona industriale a Bolzano e riceviamo solo su appuntamento: qui ogni macchina viene aperta,
+            ascoltata e sistemata con calma.
+          </p>
+        </div>
+
+        <div class="lab-hero-media-wrap">
+          <figure class="media-frame lab-hero-media">
+            <img
+              src="assets/lab-wide.jpg"
+              alt="Vista d'insieme del laboratorio TastoVivo con il banco in legno illuminato da luce naturale"
+              width="1200"
+              height="560"
+            >
+          </figure>
+        </div>
+      </section>
+
+      <!-- Capitolo 2: Al banco, metodo e attrezzi (mosaico asimmetrico 3 foto) -->
+      <section class="section" aria-labelledby="lab-bench-title">
+        <div class="section-grid">
+          <div class="grid-cell">
+            <h2 id="lab-bench-title">Smontare davvero, capire prima di toccare.</h2>
+            <p class="section-lead">
+              Una macchina meccanica ferma da trent&rsquo;anni non si recupera con una spruzzata veloce di spray:
+              servono pazienza, strumenti su misura e rispetto per come &egrave; stata costruita.
+            </p>
+
+            <div class="lab-principles">
+              <article class="service-item">
+                <h3 class="item-title">Niente pulizie superficiali</h3>
+                <p>
+                  Quando arriva una macchina la apriamo per davvero: togliamo polvere compattata, residui di nastro
+                  vecchio e vecchi oli induriti che bloccano i martelletti nei pettini.
+                </p>
+              </article>
+
+              <article class="service-item">
+                <h3 class="item-title">Lubrificazione selettiva</h3>
+                <p>
+                  Non tutto va oliato: certi lubrificanti generici attirano polvere e peggiorano il problema dopo pochi
+                  mesi. Mettiamo olio solo nei punti meccanici che lavorano davvero.
+                </p>
+              </article>
+
+              <article class="service-item">
+                <h3 class="item-title">Rullo platen e onest&agrave; tecnica</h3>
+                <p>
+                  Controlliamo allineamento caratteri, molle e rullo in gomma. Se il rullo &egrave; diventato pietra con
+                  i decenni, lo diciamo chiaro: non torna nuovo come da fabbrica, ma portiamo la macchina al miglior
+                  risultato possibile.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="grid-cell lab-mosaic-cell">
+            <div class="lab-mosaic">
+              <figure class="media-frame lab-mosaic-main">
+                <img
+                  src="assets/lab-bench.jpg"
+                  alt="Banco di lavoro in legno con una Olivetti Lettera 32 mezza aperta"
+                  width="800"
+                  height="960"
+                  loading="lazy"
+                >
+              </figure>
+
+              <div class="lab-mosaic-pair">
+                <figure class="media-frame">
+                  <img
+                    src="assets/lab-tools.jpg"
+                    alt="Pinze, cacciaviti dedicati e molle appoggiati sul piano in legno"
+                    width="600"
+                    height="600"
+                    loading="lazy"
+                  >
+                </figure>
+
+                <figure class="media-frame">
+                  <img
+                    src="assets/lab-hammers.jpg"
+                    alt="Dettaglio ravvicinato di tasti, martelletti e pettine meccanico"
+                    width="600"
+                    height="600"
+                    loading="lazy"
+                  >
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capitolo 3: Ricambi e modelli sul banco (stacco su tappetino verde) -->
+      <section class="section" aria-labelledby="lab-parts-title">
+        <div class="service-band-inner">
+          <div class="typewriter-stage lab-stage">
+            <div class="lab-stage-sheet">
+              <div class="lab-stage-intro">
+                <h2 id="lab-parts-title">Pochi pezzi alla volta, ricambi veri.</h2>
+                <span class="sheet-rule" aria-hidden="true"></span>
+                <p class="section-lead">
+                  Lavoriamo sulle meccaniche che conosciamo a memoria e teniamo da parte bobine metalliche, molle,
+                  viti d&rsquo;epoca e nastri universali per farle scrivere ancora a lungo.
+                </p>
+              </div>
+
+              <div class="lab-stage-meta">
+                <h3 class="sub-heading sub-heading-top">Tempi reali</h3>
+                <p class="lab-timing-note">
+                  Non promettiamo mai &ldquo;domani &egrave; pronta&rdquo;. Spesso bastano 3&ndash;4 giorni, ma una
+                  leva storta o un pezzo da recuperare richiedono pi&ugrave; tempo.
+                </p>
+              </div>
+            </div>
+
+            <div class="lab-stage-photos">
+              <figure class="media-frame lab-stage-photo">
+                <img
+                  src="assets/lab-shelf.jpg"
+                  alt="Scaffale del laboratorio con macchine da scrivere d'epoca in attesa o revisionate"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                >
+              </figure>
+
+              <figure class="media-frame lab-stage-photo">
+                <img
+                  src="assets/lab-parts.jpg"
+                  alt="Cassettiere ordinate con molle, viti, bobine metalliche e nastri bicolore"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capitolo 4: Domande schiette & Come passare in laboratorio -->
+      <section class="section" aria-labelledby="lab-faq-title">
+        <div class="section-grid">
+          <div class="grid-cell">
+            <h2 id="lab-faq-title">Tre risposte schiette, prima di aprire la macchina.</h2>
+
+            <dl class="faq-list">
+              <div class="faq-item">
+                <dt>Quanto costa un restauro?</dt>
+                <dd>
+                  Dipende sempre dalle condizioni reali: una Lettera 22 ferma solo per la polvere non richiede lo
+                  stesso lavoro di una macchina caduta con il telaio storto. Chiediamo sempre qualche foto nitida
+                  prima di fare cifre.
+                </dd>
+              </div>
+
+              <div class="faq-item">
+                <dt>Conviene sempre sistemarla?</dt>
+                <dd>
+                  A volte dal punto di vista puramente economico no, ma per valore affettivo o per un progetto
+                  creativo s&igrave;. Lo diciamo apertamente fin da subito, senza spingere lavori inutili.
+                </dd>
+              </div>
+
+              <div class="faq-item">
+                <dt>Dove siete e come funziona l&rsquo;appuntamento?</dt>
+                <dd>
+                  Siamo in zona industriale a Bolzano, in un laboratorio privato senza vetrina su strada. Scrivici
+                  per fissare giorno e orario: ti mandiamo le indicazioni precise per arrivare e parcheggiare comodo.
+                </dd>
+              </div>
+            </dl>
+
+            <div class="section-actions">
+              <a href="contatti.html" class="btn btn-primary">Fissa un appuntamento</a>
+            </div>
+          </div>
+
+          <div class="grid-cell lab-closing-cell">
+            <figure class="media-frame lab-closing-media">
+              <img
+                src="assets/lab-finished.jpg"
+                alt="Macchina da scrivere restaurata finita sul tavolo in legno con foglio di prova scritta e bigliettino TastoVivo"
+                width="800"
+                height="640"
+                loading="lazy"
+              >
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p>TastoVivo &middot; Bolzano, BZ &middot; <a href="privacy.html" class="inline-link">Privacy</a> &middot; (SITO TEST, NON UTILIZZATO A SCOPI COMMERCIALI)</p>
+          <a href="negozio.html" class="footer-link">Guarda il negozio &rarr;</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

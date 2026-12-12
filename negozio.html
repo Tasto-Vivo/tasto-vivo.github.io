@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Negozio — TastoVivo Bolzano</title>
+  <meta name="description" content="Macchine da scrivere meccaniche d'epoca revisionate al banco e disponibili nel negozio del laboratorio TastoVivo a Bolzano.">
+  <meta property="og:title" content="Negozio — TastoVivo Bolzano">
+  <meta property="og:description" content="Pochi pezzi d'epoca revisionati e collaudati su carta nel nostro laboratorio di Bolzano.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+  <div class="site-shell">
+    <header class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-heading">
+            <img src="assets/LOGO.png" alt="" width="38" height="38" class="brand-logo">
+            <span class="brand-name">TastoVivo</span>
+          </span>
+          <span class="brand-tagline">
+            <span>Macchine da scrivere</span>
+            <span class="brand-sep" aria-hidden="true">-</span>
+            <span>Restauro e noleggio</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Apri o chiudi il menu di navigazione"
+        >
+          <span>Menu</span>
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav id="site-nav" class="sidebar-nav" aria-label="Navigazione principale">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="servizi.html" class="nav-link">Servizi</a></li>
+          <li><a href="negozio.html" class="nav-link is-active" aria-current="page">Negozio</a></li>
+          <li><a href="laboratorio.html" class="nav-link">Il laboratorio</a></li>
+          <li><a href="contatti.html" class="nav-link">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Bolzano, BZ<br>Via dei Martelletti 14</p>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+      <section class="section page-intro" aria-labelledby="negozio-title">
+        <div class="page-intro-inner">
+          <h1 id="negozio-title" class="page-title">Pochi pezzi d&rsquo;epoca, revisionati uno per uno.</h1>
+          <p class="page-intro-summary">
+            Ogni macchina in questa pagina &egrave; passata sul banco da lavoro e collaudata su carta.
+            La disponibilit&agrave; cambia in base a ci&ograve; che entra in laboratorio.
+          </p>
+        </div>
+      </section>
+
+      <section class="section catalog-section" aria-label="Macchine disponibili in negozio">
+        <div class="catalog-inner">
+          <div id="negozio-grid" class="catalog-grid" aria-live="polite">
+            <p class="catalog-status">Caricamento negozio&hellip;</p>
+          </div>
+
+          <nav id="negozio-pagination" class="catalog-pagination" aria-label="Paginazione negozio" hidden>
+            <button type="button" id="pagination-prev" class="pagination-btn">&larr; Precedente</button>
+            <p id="pagination-info" class="pagination-info"></p>
+            <button type="button" id="pagination-next" class="pagination-btn">Successiva &rarr;</button>
+          </nav>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p>TastoVivo &middot; Bolzano, BZ &middot; <a href="privacy.html" class="inline-link">Privacy</a> &middot; (SITO TEST, NON UTILIZZATO A SCOPI COMMERCIALI)</p>
+          <a href="contatti.html?richiesta=vendita" class="footer-link">Cerchi un modello preciso? &rarr;</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="product-modal" class="product-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" aria-label="Chiudi scheda prodotto">&times;</button>
+
+      <div class="modal-layout">
+        <figure class="media-frame modal-media" id="modal-zoom-stage">
+          <img id="modal-image" src="assets/placeholder-vendita-1.svg" alt="Anteprima macchina da scrivere" width="800" height="640" draggable="false">
+          <button type="button" id="gallery-prev" class="gallery-arrow gallery-arrow-prev" aria-label="Foto precedente" hidden>&larr;</button>
+          <button type="button" id="gallery-next" class="gallery-arrow gallery-arrow-next" aria-label="Foto successiva" hidden>&rarr;</button>
+          <p id="gallery-counter" class="gallery-counter" aria-live="polite" hidden></p>
+          <div class="modal-zoom-controls" role="group" aria-label="Controlli zoom immagine">
+            <button type="button" id="zoom-out" class="zoom-btn" aria-label="Riduci zoom">&minus;</button>
+            <button type="button" id="zoom-reset" class="zoom-btn zoom-level" aria-label="Ripristina zoom">100%</button>
+            <button type="button" id="zoom-in" class="zoom-btn" aria-label="Aumenta zoom">+</button>
+          </div>
+        </figure>
+
+        <div class="modal-body">
+          <div class="modal-header-row">
+            <div class="modal-heading-group">
+              <div class="modal-meta">
+                <span id="modal-status" class="status-badge"></span>
+                <span id="modal-year" class="product-year"></span>
+              </div>
+              <h2 id="modal-title"></h2>
+              <p id="modal-price" class="modal-price"></p>
+            </div>
+
+            <div class="modal-actions">
+              <a id="modal-cta" href="contatti.html?richiesta=vendita" class="btn btn-primary">Chiedi informazioni</a>
+            </div>
+          </div>
+
+          <p id="modal-description" class="modal-description"></p>
+          <ul id="modal-details" class="feature-list"></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
