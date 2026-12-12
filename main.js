@@ -99,9 +99,18 @@ if (contactTabs.length > 0) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqParam = urlParams.get('richiesta');
   const modelParam = urlParams.get('modello');
+  const sentParam = urlParams.get('inviato');
 
   if (reqParam) {
     activateContactTab(reqParam);
+  }
+
+  if (sentParam === '1') {
+    const activePanel = contactPanels.find((panel) => !panel.hidden);
+    const activeStatus = activePanel ? activePanel.querySelector('.form-status') : null;
+    if (activeStatus) {
+      activeStatus.textContent = 'Richiesta inviata! Ti risponderemo al più presto dal laboratorio.';
+    }
   }
 
   if (purchaseSelect) {
@@ -182,17 +191,18 @@ contactForms.forEach((form) => {
   const statusEl = form.querySelector('.form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  form.addEventListener('submit', (event) => {
     if (!statusEl) return;
 
     if (!form.reportValidity()) {
+      event.preventDefault();
       statusEl.textContent = 'Compila tutti i campi obbligatori prima di inviare.';
       return;
     }
 
     if (form.contains(rentalStartInput) && rentalStartInput && rentalEndInput) {
       if (rentalEndInput.value && rentalStartInput.value && rentalEndInput.value < rentalStartInput.value) {
+        event.preventDefault();
         statusEl.textContent = 'La data di fine noleggio deve essere uguale o successiva alla data di inizio.';
         return;
       }
@@ -201,46 +211,40 @@ contactForms.forEach((form) => {
     if (form.contains(repairFileInput)) {
       const fileCheck = validateRepairFiles();
       if (!fileCheck.ok) {
+        event.preventDefault();
         statusEl.textContent = fileCheck.message;
         return;
       }
     }
 
     if (!FORMSUBMIT_TARGET) {
+      event.preventDefault();
       statusEl.textContent =
         'Invio non ancora attivato: imposta FORMSUBMIT_TARGET in main.js con la tua email (o codice FormSubmit) per ricevere le richieste.';
       return;
     }
 
-    const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(FORMSUBMIT_TARGET)}`;
-    const originalText = submitBtn ? submitBtn.textContent : '';
+    // Invio nativo multipart verso FormSubmit: supporta sia la prima attivazione
+    // sia gli allegati foto reali, con rientro automatico su contatti.html?inviato=1.
+    form.action = `https://formsubmit.co/${encodeURIComponent(FORMSUBMIT_TARGET)}`;
+    form.method = 'POST';
+
+    let nextInput = form.querySelector('input[name="_next"]');
+    if (!nextInput) {
+      nextInput = document.createElement('input');
+      nextInput.type = 'hidden';
+      nextInput.name = '_next';
+      form.appendChild(nextInput);
+    }
+    const returnUrl = new URL(window.location.href);
+    returnUrl.searchParams.set('inviato', '1');
+    nextInput.value = returnUrl.toString();
+
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Invio in corso...';
     }
     statusEl.textContent = 'Invio della richiesta in corso...';
-
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
-      });
-      if (!response.ok) throw new Error('Errore FormSubmit');
-      statusEl.textContent = 'Richiesta inviata! Ti risponderemo al più presto dal laboratorio.';
-      form.reset();
-      if (form.contains(repairFileInfo) && repairFileInfo) {
-        repairFileInfo.textContent = 'Nessuna foto selezionata (JPG, PNG, WebP).';
-      }
-    } catch {
-      statusEl.textContent =
-        'Non è stato possibile inviare il modulo. Riprova tra qualche istante o verifica l’attivazione di FormSubmit.';
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-      }
-    }
   });
 });
 
@@ -852,5 +856,5 @@ if (salesPreviewGallery) {
 
       salesPreviewGallery.appendChild(fragment);
     })
-    .catch(() => {});
+    .catch(() => { });
 }
