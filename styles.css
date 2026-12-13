@@ -471,6 +471,31 @@
   margin: 0;
 }
 
+.contact-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contact-phone-link:hover,
+.contact-phone-link:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-phone-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
 /* Form contatti e 4 tab intercambiabili */
 .contact-forms-cell {
   order: -1;

@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contatti — TastoVivo Bolzano</title>
-  <meta name="description" content="Richiedi un preventivo per riparazione, noleggio, acquisto di una macchina nel negozio o altre domande al laboratorio TastoVivo di Bolzano.">
+  <meta name="description"
+    content="Richiedi un preventivo per riparazione, noleggio, acquisto di una macchina nel negozio o altre domande al laboratorio TastoVivo di Bolzano.">
   <meta property="og:title" content="Contatti — TastoVivo Bolzano">
-  <meta property="og:description" content="Scegli il tipo di richiesta e scrivici: rispondiamo personalmente dal laboratorio di Bolzano.">
+  <meta property="og:description"
+    content="Scegli il tipo di richiesta e scrivici: rispondiamo personalmente dal laboratorio di Bolzano.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
   <div class="site-shell">
@@ -30,13 +35,8 @@
             <span>Restauro e noleggio</span>
           </span>
         </a>
-        <button
-          type="button"
-          class="nav-toggle"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Apri o chiudi il menu di navigazione"
-        >
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"
+          aria-label="Apri o chiudi il menu di navigazione">
           <span>Menu</span>
           <span class="nav-toggle-icon" aria-hidden="true"></span>
         </button>
@@ -84,63 +84,42 @@
               </div>
               <div class="detail-row">
                 <dt>Prima di venire</dt>
-                <dd>Per riparazioni e restauri allega sempre qualche foto nitida della macchina: ci aiuta a valutare tempi e convenienza fin da subito.</dd>
+                <dd>Per riparazioni e restauri allega sempre qualche foto nitida della macchina: ci aiuta a valutare
+                  tempi e convenienza fin da subito.</dd>
               </div>
               <div class="detail-row">
-                <dt>Recapiti diretti</dt>
-                <dd>[Da completare: email, telefono e indicazioni stradali]</dd>
+                <dt>Oppure, chiamaci</dt>
+                <dd>
+                  <a href="tel:+390471000000" class="contact-phone-link"
+                    aria-label="Chiama TastoVivo al +39 0471 000 000">
+                    <svg class="contact-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>+39 0471 000 000</span>
+                  </a>
+                </dd>
               </div>
             </dl>
           </div>
 
           <div class="grid-cell contact-forms-cell">
             <div class="contact-tabs" role="tablist" aria-label="Tipo di richiesta">
-              <button
-                type="button"
-                id="tab-riparazione"
-                class="contact-tab is-active"
-                role="tab"
-                aria-selected="true"
-                aria-controls="panel-riparazione"
-                tabindex="0"
-                data-tab="riparazione"
-              >
+              <button type="button" id="tab-riparazione" class="contact-tab is-active" role="tab" aria-selected="true"
+                aria-controls="panel-riparazione" tabindex="0" data-tab="riparazione">
                 Riparazione
               </button>
-              <button
-                type="button"
-                id="tab-noleggio"
-                class="contact-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-noleggio"
-                tabindex="-1"
-                data-tab="noleggio"
-              >
+              <button type="button" id="tab-noleggio" class="contact-tab" role="tab" aria-selected="false"
+                aria-controls="panel-noleggio" tabindex="-1" data-tab="noleggio">
                 Noleggio
               </button>
-              <button
-                type="button"
-                id="tab-vendita"
-                class="contact-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-vendita"
-                tabindex="-1"
-                data-tab="vendita"
-              >
+              <button type="button" id="tab-vendita" class="contact-tab" role="tab" aria-selected="false"
+                aria-controls="panel-vendita" tabindex="-1" data-tab="vendita">
                 Acquisto
               </button>
-              <button
-                type="button"
-                id="tab-domande"
-                class="contact-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-domande"
-                tabindex="-1"
-                data-tab="domande"
-              >
+              <button type="button" id="tab-domande" class="contact-tab" role="tab" aria-selected="false"
+                aria-controls="panel-domande" tabindex="-1" data-tab="domande">
                 Altre domande
               </button>
             </div>
@@ -154,7 +133,8 @@
                 <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Riparazione">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_autoresponse" value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto la tua richiesta di riparazione (e le eventuali foto allegate). Valuteremo il modello e ti risponderemo personalmente dal laboratorio di Bolzano al più presto.">
+                <input type="hidden" name="_autoresponse"
+                  value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto la tua richiesta di riparazione (e le eventuali foto allegate). Valuteremo il modello e ti risponderemo personalmente dal laboratorio di Bolzano al più presto.">
                 <input type="hidden" name="Servizio" value="Riparazione">
                 <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -183,14 +163,7 @@
                 <div class="form-field">
                   <label for="rip-foto">Allega foto della macchina (max 3 foto, 5 MB totali)</label>
                   <div class="file-upload-field">
-                    <input
-                      id="rip-foto"
-                      name="attachment"
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      class="file-input"
-                    >
+                    <input id="rip-foto" name="attachment" type="file" accept="image/*" multiple class="file-input">
                     <p id="rip-foto-info" class="file-upload-info">Nessuna foto selezionata (JPG, PNG, WebP).</p>
                   </div>
                 </div>
@@ -203,7 +176,8 @@
                 <div class="form-consent">
                   <input id="rip-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
                   <label for="rip-privacy">
-                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e
+                    acconsento al trattamento dei dati per rispondere alla mia richiesta.
                   </label>
                 </div>
 
@@ -217,13 +191,15 @@
             <!-- Form 2: Noleggio (con periodo di noleggio) -->
             <div id="panel-noleggio" class="contact-panel" role="tabpanel" aria-labelledby="tab-noleggio" hidden>
               <p class="panel-intro">
-                Indicaci le date e il contesto (set fotografico, evento, vetrina o scrittura offline) per verificare la disponibilit&agrave;.
+                Indicaci le date e il contesto (set fotografico, evento, vetrina o scrittura offline) per verificare la
+                disponibilit&agrave;.
               </p>
               <form class="contact-form js-contact-form" method="POST" novalidate>
                 <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Noleggio">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_autoresponse" value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto la tua richiesta di noleggio. Verifichiamo la disponibilità delle macchine per le date indicate e ti rispondiamo al più presto dal laboratorio di Bolzano.">
+                <input type="hidden" name="_autoresponse"
+                  value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto la tua richiesta di noleggio. Verifichiamo la disponibilità delle macchine per le date indicate e ti rispondiamo al più presto dal laboratorio di Bolzano.">
                 <input type="hidden" name="Servizio" value="Noleggio">
                 <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -262,7 +238,8 @@
                 <div class="form-consent">
                   <input id="nol-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
                   <label for="nol-privacy">
-                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e
+                    acconsento al trattamento dei dati per rispondere alla mia richiesta.
                   </label>
                 </div>
 
@@ -276,13 +253,15 @@
             <!-- Form 3: Acquisto (selezione dinamica prodotto nel Negozio) -->
             <div id="panel-vendita" class="contact-panel" role="tabpanel" aria-labelledby="tab-vendita" hidden>
               <p class="panel-intro">
-                Seleziona la macchina dal nostro negozio per chiedere informazioni, foto extra o fissare una prova in laboratorio.
+                Seleziona la macchina dal nostro negozio per chiedere informazioni, foto extra o fissare una prova in
+                laboratorio.
               </p>
               <form class="contact-form js-contact-form" method="POST" novalidate>
                 <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Acquisto Negozio">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_autoresponse" value="Grazie per il tuo interesse! Abbiamo ricevuto la tua richiesta sul pezzo in negozio e ti risponderemo personalmente dal laboratorio di Bolzano con tutti i dettagli.">
+                <input type="hidden" name="_autoresponse"
+                  value="Grazie per il tuo interesse! Abbiamo ricevuto la tua richiesta sul pezzo in negozio e ti risponderemo personalmente dal laboratorio di Bolzano con tutti i dettagli.">
                 <input type="hidden" name="Servizio" value="Acquisto prodotto in negozio">
                 <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -317,7 +296,8 @@
                 <div class="form-consent">
                   <input id="acq-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
                   <label for="acq-privacy">
-                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e
+                    acconsento al trattamento dei dati per rispondere alla mia richiesta.
                   </label>
                 </div>
 
@@ -337,7 +317,8 @@
                 <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Generica">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_autoresponse" value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto il tuo messaggio e ti risponderemo personalmente dal laboratorio di Bolzano al più presto.">
+                <input type="hidden" name="_autoresponse"
+                  value="Grazie per aver scritto a TastoVivo! Abbiamo ricevuto il tuo messaggio e ti risponderemo personalmente dal laboratorio di Bolzano al più presto.">
                 <input type="hidden" name="Servizio" value="Richiesta generica">
                 <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -365,7 +346,8 @@
                 <div class="form-consent">
                   <input id="gen-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
                   <label for="gen-privacy">
-                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e acconsento al trattamento dei dati per rispondere alla mia richiesta.
+                    Ho letto l&rsquo;<a href="privacy.html" class="inline-link">informativa sulla privacy</a> e
+                    acconsento al trattamento dei dati per rispondere alla mia richiesta.
                   </label>
                 </div>
 
@@ -381,7 +363,8 @@
 
       <footer class="site-footer">
         <div class="footer-inner">
-          <p>TastoVivo &middot; Bolzano, BZ &middot; <a href="privacy.html" class="inline-link">Privacy</a> &middot; (SITO TEST, NON UTILIZZATO A SCOPI COMMERCIALI)</p>
+          <p>TastoVivo &middot; Bolzano, BZ &middot; <a href="privacy.html" class="inline-link">Privacy</a> &middot;
+            (SITO TEST, NON UTILIZZATO A SCOPI COMMERCIALI)</p>
           <a href="index.html" class="footer-link">&larr; Torna alla Home</a>
         </div>
       </footer>
@@ -390,4 +373,5 @@
 
   <script src="main.js" defer></script>
 </body>
+
 </html>
