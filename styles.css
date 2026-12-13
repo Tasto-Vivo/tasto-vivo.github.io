@@ -2138,38 +2138,39 @@
   }
 
   /* Pagina Contatti (tablet / desktop) */
-  /* Pagina Contatti (tablet / desktop intermedio) */
+  /* Pagina Contatti (tablet / desktop intermedio): centrata verticalmente con respiro fluido */
   .contact-page {
-    padding-top: calc(var(--space-5) + var(--space-5));
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: calc(var(--space-6) + var(--space-5));
   }
 
-  .contact-page::before {
-    top: calc(var(--space-5) - 5px);
+  .contact-page .section {
+    flex: 0 0 auto;
+  }
+
+  .contact-page .page-intro {
+    margin-top: auto;
+  }
+
+  .contact-page .section:not(.page-intro) {
+    margin-bottom: auto;
   }
 
   .contact-page .page-intro-inner {
-    padding-block: var(--space-5);
+    padding-block: clamp(1.5rem, 3vh, 2.75rem);
   }
 
   .contact-page .section + .section {
-    margin-top: var(--space-5);
+    margin-top: clamp(1.5rem, 3vh, 2.5rem);
   }
 
   .contact-page .grid-cell {
-    padding-block: var(--space-5);
-  }
-
-  .contact-page .contact-tabs,
-  .contact-page .panel-intro {
-    margin-bottom: var(--space-4);
-  }
-
-  .contact-page .contact-form {
-    gap: var(--space-3);
+    padding-block: clamp(1.75rem, 3.5vh, 3rem);
   }
 
   .contact-page .site-footer {
-    margin-top: var(--space-5);
+    margin-top: clamp(1.5rem, 3vh, 2.5rem);
   }
 
   .contact-forms-cell {
@@ -2403,27 +2404,23 @@
 
   /* Pagina Contatti (desktop intero) */
   .contact-page {
-    padding-top: calc(var(--space-6) + var(--space-5));
-  }
-
-  .contact-page::before {
-    top: calc(var(--space-5) - 5px);
+    padding-top: calc(var(--space-7) + var(--space-5));
   }
 
   .contact-page .page-intro-inner {
-    padding-block: var(--space-5);
+    padding-block: clamp(1.5rem, 3vh, 2.75rem);
   }
 
   .contact-page .section + .section {
-    margin-top: var(--space-5);
+    margin-top: clamp(1.5rem, 3vh, 2.5rem);
   }
 
   .contact-page .grid-cell {
-    padding-block: var(--space-5);
+    padding-block: clamp(1.75rem, 3.5vh, 3rem);
   }
 
   .contact-page .site-footer {
-    margin-top: var(--space-5);
+    margin-top: clamp(1.5rem, 3vh, 2.5rem);
   }
 
   .contact-tabs {
