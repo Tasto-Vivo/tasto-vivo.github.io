@@ -2138,6 +2138,40 @@
   }
 
   /* Pagina Contatti (tablet / desktop) */
+  /* Pagina Contatti (tablet / desktop intermedio) */
+  .contact-page {
+    padding-top: calc(var(--space-5) + var(--space-5));
+  }
+
+  .contact-page::before {
+    top: calc(var(--space-5) - 5px);
+  }
+
+  .contact-page .page-intro-inner {
+    padding-block: var(--space-5);
+  }
+
+  .contact-page .section + .section {
+    margin-top: var(--space-5);
+  }
+
+  .contact-page .grid-cell {
+    padding-block: var(--space-5);
+  }
+
+  .contact-page .contact-tabs,
+  .contact-page .panel-intro {
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-page .contact-form {
+    gap: var(--space-3);
+  }
+
+  .contact-page .site-footer {
+    margin-top: var(--space-5);
+  }
+
   .contact-forms-cell {
     order: 0;
   }
@@ -2368,6 +2402,30 @@
   }
 
   /* Pagina Contatti (desktop intero) */
+  .contact-page {
+    padding-top: calc(var(--space-6) + var(--space-5));
+  }
+
+  .contact-page::before {
+    top: calc(var(--space-5) - 5px);
+  }
+
+  .contact-page .page-intro-inner {
+    padding-block: var(--space-5);
+  }
+
+  .contact-page .section + .section {
+    margin-top: var(--space-5);
+  }
+
+  .contact-page .grid-cell {
+    padding-block: var(--space-5);
+  }
+
+  .contact-page .site-footer {
+    margin-top: var(--space-5);
+  }
+
   .contact-tabs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
