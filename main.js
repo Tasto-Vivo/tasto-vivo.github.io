@@ -323,7 +323,7 @@ function getProductPhotos(product) {
   }
 
   if (photos.length === 0) {
-    photos.push({ url: 'assets/placeholder-vendita-1.svg', alt: fallbackAlt });
+    photos.push({ url: 'assets/vendita-esempio-1.jpg', alt: fallbackAlt });
   }
   return photos;
 }
