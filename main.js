@@ -858,3 +858,62 @@ if (salesPreviewGallery) {
     })
     .catch(() => { });
 }
+
+/* Home: pressione meccanica completa dei 3 tasti servizio prima della navigazione */
+const serviceKeyItems = document.querySelectorAll('.service-key-item');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+serviceKeyItems.forEach((item) => {
+  const link = item.querySelector('.link-arrow');
+  if (!link) return;
+
+  link.addEventListener('click', (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      prefersReducedMotion.matches
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    item.classList.add('is-pressed');
+    window.setTimeout(() => {
+      window.location.href = link.href;
+    }, 130);
+  });
+});
+
+/* Avanzamento discreto dei marcatori laterali ▲ ▼ legato allo scroll (desktop/tablet) */
+const pageMainEl = document.querySelector('.page-main');
+const desktopMarginQuery = window.matchMedia('(min-width: 768px)');
+
+if (pageMainEl && !prefersReducedMotion.matches) {
+  let marginRaf = 0;
+
+  const updateMarginShift = () => {
+    marginRaf = 0;
+    if (!desktopMarginQuery.matches) {
+      pageMainEl.style.setProperty('--margin-shift', '0px');
+      return;
+    }
+    const shift = (window.scrollY * 0.16) % 840;
+    pageMainEl.style.setProperty('--margin-shift', `${shift.toFixed(1)}px`);
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!marginRaf) {
+        marginRaf = window.requestAnimationFrame(updateMarginShift);
+      }
+    },
+    { passive: true }
+  );
+
+  updateMarginShift();
+}
