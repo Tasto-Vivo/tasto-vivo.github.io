@@ -9,7 +9,7 @@ const SANITY_CONFIG = {
 // Configurazione FormSubmit (gratuito, con allegati foto e protezione anti-spam _honey).
 // Inserisci la tua email di ricezione (es. 'info@tuodominio.it') oppure, dopo la prima attivazione,
 // il codice anonimo fornito da FormSubmit così l'email reale resta nascosta dal codice.
-const FORMSUBMIT_TARGET = 'snowboarder971@gmail.com';
+const FORMSUBMIT_TARGET = 'fa1f0efa4265484094d1b36d9c9cd8de';
 
 const PRODUCTS_PER_PAGE = 6;
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;

@@ -760,33 +760,6 @@
   z-index: 1;
 }
 
-.sheets-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: stretch;
-}
-
-.service-sheet {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-height: auto;
-  padding: var(--space-4);
-  background-color: var(--color-bg);
-  border: var(--border-thin) solid var(--color-grid-line);
-  border-radius: var(--radius-none);
-  box-shadow: 0 12px 28px rgba(10, 20, 15, 0.28);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.sheet-head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
 .sheet-rule {
   display: block;
   width: 100%;
@@ -794,21 +767,79 @@
   background-color: var(--color-accent);
 }
 
-.sheet-text {
+/* Anteprima servizi in Home: tasti macchina da scrivere con descrizione a fianco */
+.service-keys-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-3);
+}
+
+.service-key-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.keycap-card {
+  flex-shrink: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #214030 0%, var(--color-sidebar) 100%);
+  border: var(--border-thin) solid #2B4838;
+  box-shadow:
+    inset 0 1px 0 rgba(251, 247, 237, 0.14),
+    0 4px 0 #0E1D15,
+    0 6px 14px rgba(25, 49, 36, 0.14);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.keycap-letter {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-on-dark);
+  user-select: none;
+}
+
+.service-key-body {
+  min-width: 0;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.service-key-text {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+  line-height: var(--leading-body);
 }
 
-.sheet-footer {
-  padding-top: var(--space-3);
-  border-top: var(--border-thin) solid var(--color-grid-line);
+.service-key-item .link-arrow {
+  min-height: var(--touch-target);
+  align-self: flex-start;
 }
 
-.service-sheet .link-arrow::after {
+.service-key-item .link-arrow::after {
   content: '';
   position: absolute;
   inset: 0;
+}
+
+.service-key-item:hover .keycap-card,
+.service-key-item:focus-within .keycap-card {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 247, 237, 0.14),
+    0 2px 0 #0E1D15,
+    0 3px 8px rgba(25, 49, 36, 0.12);
 }
 
 /* Pagina Servizi: fascia introduttiva centrata e 3 sezioni distinte */
@@ -1817,6 +1848,18 @@
     padding-inline: var(--space-5);
   }
 
+  .services-preview {
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(var(--color-grid-line), var(--color-grid-line)),
+      linear-gradient(var(--color-grid-line), var(--color-grid-line));
+    background-size: 1px 100%, 1px 100%;
+    background-position:
+      left var(--grid-gutter) top 0,
+      right var(--grid-gutter) top 0;
+    background-repeat: no-repeat;
+  }
+
   .services-preview-inner {
     padding: 0 var(--grid-gutter) var(--space-6);
   }
@@ -1843,20 +1886,13 @@
     padding: var(--space-6) var(--space-5);
   }
 
-  .sheets-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .service-keys-grid {
+    padding: var(--space-3) var(--space-5);
     gap: var(--space-5);
   }
 
-  .service-sheet {
-    min-height: 22rem;
-    padding: var(--space-5);
-  }
-
-  .service-sheet:hover,
-  .service-sheet:focus-within {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(10, 20, 15, 0.34);
+  .service-key-item {
+    gap: var(--space-5);
   }
 
   /* Pagina Servizi (tablet / desktop intermedio) */
@@ -2238,13 +2274,25 @@
     padding: var(--space-8) var(--space-7);
   }
 
-  .sheets-grid {
-    gap: var(--space-7);
+  .service-keys-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-7);
   }
 
-  .service-sheet {
-    min-height: 26rem;
-    padding: var(--space-6);
+  .service-key-item {
+    gap: var(--space-4);
+    padding: 0;
+  }
+
+  .keycap-card {
+    width: 4.75rem;
+    height: 4.75rem;
+    border-radius: 20px;
+  }
+
+  .keycap-letter {
+    font-size: 2.125rem;
   }
 
   /* Pagina Servizi (desktop intero) */
