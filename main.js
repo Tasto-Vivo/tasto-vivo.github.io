@@ -898,11 +898,14 @@ if (pageMainEl && !prefersReducedMotion.matches) {
   const updateMarginShift = () => {
     marginRaf = 0;
     if (!desktopMarginQuery.matches) {
+      const rulerShift = -((window.scrollY * 0.25) % 100);
       pageMainEl.style.setProperty('--margin-shift', '0px');
+      pageMainEl.style.setProperty('--ruler-shift', `${rulerShift.toFixed(1)}px`);
       return;
     }
     const shift = (window.scrollY * 0.16) % 840;
     pageMainEl.style.setProperty('--margin-shift', `${shift.toFixed(1)}px`);
+    pageMainEl.style.setProperty('--ruler-shift', '0px');
   };
 
   window.addEventListener(

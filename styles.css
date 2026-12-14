@@ -265,6 +265,7 @@
   --margin-arrows-tile-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='840' viewBox='0 0 14 840'%3E%3Cpath d='M7 42l3.5 5h-7zM7 68l3.5-5h-7z' fill='%237E7A70'/%3E%3C/svg%3E");
   --ruler-bmar-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14' viewBox='0 0 64 14'%3E%3Ctext x='0' y='11' font-family='ui-monospace,Consolas,monospace' font-size='9.5' font-weight='600' letter-spacing='0.9' fill='%23726E65'%3EB-MAR%3C/text%3E%3C/svg%3E");
   --margin-shift: 0px;
+  --ruler-shift: 0px;
   position: relative;
   padding-top: var(--space-4);
   background-color: var(--color-bg-subtle);
@@ -310,7 +311,7 @@
   pointer-events: none;
   background-image: var(--ruler-ticks-svg);
   background-size: 100px 16px;
-  background-position: left calc(var(--grid-gutter) + 0.75rem) top calc((var(--ruler-gap) - 16px) / 2);
+  background-position: left calc(var(--grid-gutter) + 0.75rem + var(--ruler-shift)) top calc((var(--ruler-gap) - 16px) / 2);
   background-clip: content-box;
   background-repeat: repeat-x;
 }
@@ -337,10 +338,16 @@
   padding-top: 0;
 }
 
+.hero-media-cell .media-frame {
+  display: flex;
+  justify-content: center;
+}
+
 .hero-media-cell .media-frame img {
-  aspect-ratio: 4 / 3;
-  max-height: 16rem;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24rem;
 }
 
 .hero-lead {
