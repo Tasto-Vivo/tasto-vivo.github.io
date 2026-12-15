@@ -311,7 +311,7 @@
   pointer-events: none;
   background-image: var(--ruler-ticks-svg);
   background-size: 100px 16px;
-  background-position: left calc(var(--grid-gutter) + 0.75rem + var(--ruler-shift)) top calc((var(--ruler-gap) - 16px) / 2);
+  background-position: calc(50% + var(--ruler-shift)) 50%;
   background-clip: content-box;
   background-repeat: repeat-x;
 }
@@ -1828,7 +1828,7 @@
   /* Fasce intermedie tra sezioni successive (3ª, 4ª): sole tacche leggere */
   .page-main>.section+.section::before {
     padding-inline: calc(var(--grid-gutter) + 1.5rem);
-    background-position: left calc(var(--grid-gutter) + 1.5rem) top calc((var(--ruler-gap) - 16px) / 2);
+    background-position: 50% 50%;
   }
 
   /* Righello PICA 10 CPI completo tra prima e seconda sezione su tablet/desktop */
