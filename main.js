@@ -111,6 +111,9 @@ if (contactTabs.length > 0) {
     if (activeStatus) {
       activeStatus.textContent = 'Richiesta inviata! Ti risponderemo al più presto dal laboratorio.';
     }
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('inviato');
+    window.history.replaceState({}, '', cleanUrl.toString());
   }
 
   if (purchaseSelect) {
@@ -190,8 +193,9 @@ if (rentalStartInput && rentalEndInput) {
 contactForms.forEach((form) => {
   const statusEl = form.querySelector('.form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const defaultBtnLabel = submitBtn ? submitBtn.textContent : '';
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     if (!statusEl) return;
 
     if (!form.reportValidity()) {
@@ -224,27 +228,83 @@ contactForms.forEach((form) => {
       return;
     }
 
-    // Invio nativo multipart verso FormSubmit: supporta sia la prima attivazione
-    // sia gli allegati foto reali, con rientro automatico su contatti.html?inviato=1.
-    form.action = `https://formsubmit.co/${encodeURIComponent(FORMSUBMIT_TARGET)}`;
-    form.method = 'POST';
+    const hasFiles = Boolean(
+      form.contains(repairFileInput) &&
+        repairFileInput &&
+        repairFileInput.files &&
+        repairFileInput.files.length > 0
+    );
 
-    let nextInput = form.querySelector('input[name="_next"]');
-    if (!nextInput) {
-      nextInput = document.createElement('input');
-      nextInput.type = 'hidden';
-      nextInput.name = '_next';
-      form.appendChild(nextInput);
+    // Con allegati foto: invio nativo multipart (richiesto da FormSubmit per i file)
+    if (hasFiles) {
+      form.action = `https://formsubmit.co/${encodeURIComponent(FORMSUBMIT_TARGET)}`;
+      form.method = 'POST';
+
+      let nextInput = form.querySelector('input[name="_next"]');
+      if (!nextInput) {
+        nextInput = document.createElement('input');
+        nextInput.type = 'hidden';
+        nextInput.name = '_next';
+        form.appendChild(nextInput);
+      }
+      const returnUrl = new URL(window.location.href);
+      returnUrl.searchParams.set('inviato', '1');
+      nextInput.value = returnUrl.toString();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Caricamento foto...';
+      }
+      statusEl.textContent = 'Caricamento foto e invio in corso, attendi qualche secondo...';
+      return;
     }
-    const returnUrl = new URL(window.location.href);
-    returnUrl.searchParams.set('inviato', '1');
-    nextInput.value = returnUrl.toString();
+
+    // Senza allegati: invio rapido AJAX JSON senza ricaricare la pagina
+    event.preventDefault();
+
+    const payload = {};
+    const formData = new FormData(form);
+    formData.forEach((value, key) => {
+      if (typeof value === 'string') {
+        payload[key] = value;
+      }
+    });
 
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Invio in corso...';
     }
     statusEl.textContent = 'Invio della richiesta in corso...';
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FORMSUBMIT_TARGET)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || (result && (result.success === false || result.success === 'false'))) {
+        throw new Error(result && result.message ? result.message : 'Errore invio');
+      }
+
+      form.reset();
+      if (form.contains(repairFileInput) && repairFileInfo) {
+        repairFileInfo.textContent = 'Nessuna foto selezionata (JPG, PNG, WebP).';
+      }
+      statusEl.textContent = 'Richiesta inviata! Ti risponderemo al più presto dal laboratorio.';
+    } catch (error) {
+      statusEl.textContent =
+        'Invio non riuscito in questo momento. Riprova tra poco oppure chiamaci al +39 0471 000 000.';
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnLabel;
+      }
+    }
   });
 });
 
