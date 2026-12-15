@@ -267,15 +267,8 @@ contactForms.forEach((form) => {
       return;
     }
 
-    const payload = { access_key: WEB3FORMS_ACCESS_KEY };
     const formData = new FormData(form);
-    formData.forEach((value, key) => {
-      if (key === 'botcheck') {
-        payload.botcheck = Boolean(value);
-      } else if (typeof value === 'string') {
-        payload[key] = value;
-      }
-    });
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY);
 
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -283,14 +276,14 @@ contactForms.forEach((form) => {
     }
     statusEl.textContent = 'Invio della richiesta in corso...';
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
+        body: formData,
+        signal: controller.signal,
       });
 
       const result = await response.json().catch(() => null);
@@ -304,8 +297,11 @@ contactForms.forEach((form) => {
     } catch (error) {
       statusEl.classList.add('is-error');
       statusEl.textContent =
-        'Invio non riuscito in questo momento. Riprova tra poco oppure chiamaci al +39 0471 000 000.';
+        error && error.name === 'AbortError'
+          ? 'La richiesta sta impiegando troppo tempo. Riprova tra un attimo oppure chiamaci al +39 0471 000 000.'
+          : 'Invio non riuscito in questo momento. Riprova tra poco oppure chiamaci al +39 0471 000 000.';
     } finally {
+      window.clearTimeout(timeoutId);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = defaultBtnLabel;
