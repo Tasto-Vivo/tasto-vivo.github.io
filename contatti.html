@@ -84,8 +84,8 @@
               </div>
               <div class="detail-row">
                 <dt>Prima di venire</dt>
-                <dd>Per riparazioni e restauri allega sempre qualche foto nitida della macchina: ci aiuta a valutare
-                  tempi e convenienza fin da subito.</dd>
+                <dd>Per riparazioni e restauri, dopo il primo messaggio ti chiederemo qualche foto nitida della
+                  macchina via email o WhatsApp: ci aiuta a valutare tempi e convenienza fin da subito.</dd>
               </div>
               <div class="detail-row">
                 <dt>Oppure, chiamaci</dt>
@@ -124,17 +124,18 @@
               </button>
             </div>
 
-            <!-- Form 1: Riparazione (con allegati foto) -->
+            <!-- Form 1: Riparazione -->
             <div id="panel-riparazione" class="contact-panel" role="tabpanel" aria-labelledby="tab-riparazione">
               <p class="panel-intro">
-                Descrivici il problema e allega qualche foto nitida (tastiera, carrello e eventuali punti danneggiati).
+                Descrivici il modello e il problema riscontrato: ti risponderemo personalmente dal laboratorio di
+                Bolzano.
               </p>
-              <form class="contact-form js-contact-form" method="POST" enctype="multipart/form-data" novalidate>
-                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Riparazione">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
+              <form class="contact-form js-contact-form" method="POST" data-tab-key="riparazione" novalidate>
+                <input type="hidden" name="subject" value="[TastoVivo] Richiesta Riparazione">
+                <input type="hidden" name="from_name" value="TastoVivo — Sito Web">
                 <input type="hidden" name="Servizio" value="Riparazione">
-                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off"
+                  aria-hidden="true">
 
                 <div class="form-row-2">
                   <div class="form-field">
@@ -159,17 +160,18 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="rip-foto">Allega foto della macchina (max 3 foto, 5 MB totali)</label>
-                  <div class="file-upload-field">
-                    <input id="rip-foto" name="attachment" type="file" accept="image/*" multiple class="file-input">
-                    <p id="rip-foto-info" class="file-upload-info">Nessuna foto selezionata (JPG, PNG, WebP).</p>
-                  </div>
+                  <label for="rip-messaggio">Descrizione del problema o richieste</label>
+                  <textarea id="rip-messaggio" name="Descrizione problema" rows="4" required></textarea>
                 </div>
 
-                <div class="form-field">
-                  <label for="rip-messaggio">Descrizione del problema o richieste</label>
-                  <textarea id="rip-messaggio" name="Descrizione problema" rows="3" required></textarea>
-                </div>
+                <aside class="form-photo-note" aria-label="Nota sugli allegati fotografici">
+                  <p class="form-photo-note-title">Vuoi inviarci delle foto della macchina?</p>
+                  <p class="form-photo-note-text">
+                    Per mantenere l&rsquo;invio rapido, questo modulo non carica allegati: dopo il primo contatto
+                    potrai mandarci le foto comodamente su <strong>WhatsApp</strong> oppure rispondendo alla nostra
+                    email.
+                  </p>
+                </aside>
 
                 <div class="form-consent">
                   <input id="rip-privacy" name="Consenso privacy" type="checkbox" value="Accettato" required>
@@ -192,12 +194,12 @@
                 Indicaci le date e il contesto (set fotografico, evento, vetrina o scrittura offline) per verificare la
                 disponibilit&agrave;.
               </p>
-              <form class="contact-form js-contact-form" method="POST" novalidate>
-                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Noleggio">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
+              <form class="contact-form js-contact-form" method="POST" data-tab-key="noleggio" novalidate>
+                <input type="hidden" name="subject" value="[TastoVivo] Richiesta Noleggio">
+                <input type="hidden" name="from_name" value="TastoVivo — Sito Web">
                 <input type="hidden" name="Servizio" value="Noleggio">
-                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off"
+                  aria-hidden="true">
 
                 <div class="form-row-2">
                   <div class="form-field">
@@ -252,12 +254,12 @@
                 Seleziona la macchina dal nostro negozio per chiedere informazioni, foto extra o fissare una prova in
                 laboratorio.
               </p>
-              <form class="contact-form js-contact-form" method="POST" novalidate>
-                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Acquisto Negozio">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
+              <form class="contact-form js-contact-form" method="POST" data-tab-key="vendita" novalidate>
+                <input type="hidden" name="subject" value="[TastoVivo] Richiesta Acquisto Negozio">
+                <input type="hidden" name="from_name" value="TastoVivo — Sito Web">
                 <input type="hidden" name="Servizio" value="Acquisto prodotto in negozio">
-                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off"
+                  aria-hidden="true">
 
                 <div class="form-row-2">
                   <div class="form-field">
@@ -307,12 +309,12 @@
               <p class="panel-intro panel-intro-lead">
                 Hai richieste o domande particolari? Non esitare! Scrivici liberamente qui sotto.
               </p>
-              <form class="contact-form js-contact-form" method="POST" novalidate>
-                <input type="hidden" name="_subject" value="[TastoVivo] Richiesta Generica">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
+              <form class="contact-form js-contact-form" method="POST" data-tab-key="domande" novalidate>
+                <input type="hidden" name="subject" value="[TastoVivo] Richiesta Generica">
+                <input type="hidden" name="from_name" value="TastoVivo — Sito Web">
                 <input type="hidden" name="Servizio" value="Richiesta generica">
-                <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off"
+                  aria-hidden="true">
 
                 <div class="form-row-2">
                   <div class="form-field">

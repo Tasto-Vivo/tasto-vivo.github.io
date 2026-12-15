@@ -6,14 +6,11 @@ const SANITY_CONFIG = {
   apiVersion: '2025-01-01',
 };
 
-// Configurazione FormSubmit (gratuito, con allegati foto e protezione anti-spam _honey).
-// Inserisci la tua email di ricezione (es. 'info@tuodominio.it') oppure, dopo la prima attivazione,
-// il codice anonimo fornito da FormSubmit così l'email reale resta nascosta dal codice.
-const FORMSUBMIT_TARGET = 'fa1f0efa4265484094d1b36d9c9cd8de';
+// Configurazione Web3Forms (gratuito fino a 250 invii/mese, risposta in ~1s, honeypot botcheck).
+// Genera la tua chiave gratuita in 20 secondi su https://web3forms.com/#start e incollala qui sotto.
+const WEB3FORMS_ACCESS_KEY = '59802de6-a5cf-402e-b6dd-efc4ff6a2916';
 
 const PRODUCTS_PER_PAGE = 6;
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-const MAX_UPLOAD_FILES = 3;
 
 const STATUS_LABELS = {
   disponibile: 'Disponibile',
@@ -45,15 +42,32 @@ if (navToggle && siteNav) {
   });
 }
 
-/* Pagina Contatti: 4 form intercambiabili, selezione prodotto Negozio e invio FormSubmit */
+/* Pagina Contatti: 4 form intercambiabili, selezione prodotto Negozio e invio Web3Forms */
 const contactTabs = Array.from(document.querySelectorAll('.contact-tab'));
 const contactPanels = Array.from(document.querySelectorAll('.contact-panel'));
 const contactForms = Array.from(document.querySelectorAll('.js-contact-form'));
 const purchaseSelect = document.querySelector('#acquisto-prodotto');
-const repairFileInput = document.querySelector('#rip-foto');
-const repairFileInfo = document.querySelector('#rip-foto-info');
 const rentalStartInput = document.querySelector('#nol-inizio');
 const rentalEndInput = document.querySelector('#nol-fine');
+
+const FORM_CONFIRMATION_COPY = {
+  riparazione: {
+    title: 'Richiesta ricevuta al banco.',
+    body: 'Grazie per averci scritto. Esaminiamo la descrizione della tua macchina e ti rispondiamo personalmente dal laboratorio di Bolzano al più presto. Se hai già qualche foto nitida, tienila pronta: potrai inviarcela su WhatsApp o rispondendo alla nostra email.',
+  },
+  noleggio: {
+    title: 'Richiesta di noleggio inviata.',
+    body: 'Grazie! Controlliamo la disponibilità delle macchine meccaniche per le date indicate e ti rispondiamo al più presto dal laboratorio di Bolzano.',
+  },
+  vendita: {
+    title: 'Richiesta sul modello inviata.',
+    body: 'Grazie per l’interesse! Ti rispondiamo al più presto dal laboratorio con tutti i dettagli sulla macchina scelta e per concordare un’eventuale prova dal vivo.',
+  },
+  domande: {
+    title: 'Messaggio inviato.',
+    body: 'Grazie per aver scritto a TastoVivo. Ti risponderemo personalmente dal laboratorio di Bolzano al più presto.',
+  },
+};
 
 function activateContactTab(tabKey) {
   if (contactTabs.length === 0) return;
@@ -99,21 +113,9 @@ if (contactTabs.length > 0) {
   const urlParams = new URLSearchParams(window.location.search);
   const reqParam = urlParams.get('richiesta');
   const modelParam = urlParams.get('modello');
-  const sentParam = urlParams.get('inviato');
 
   if (reqParam) {
     activateContactTab(reqParam);
-  }
-
-  if (sentParam === '1') {
-    const activePanel = contactPanels.find((panel) => !panel.hidden);
-    const activeStatus = activePanel ? activePanel.querySelector('.form-status') : null;
-    if (activeStatus) {
-      activeStatus.textContent = 'Richiesta inviata! Ti risponderemo al più presto dal laboratorio.';
-    }
-    const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.delete('inviato');
-    window.history.replaceState({}, '', cleanUrl.toString());
   }
 
   if (purchaseSelect) {
@@ -158,36 +160,79 @@ if (contactTabs.length > 0) {
   }
 }
 
-function validateRepairFiles() {
-  if (!repairFileInput || !repairFileInput.files || repairFileInput.files.length === 0) {
-    return { ok: true, message: 'Nessuna foto selezionata (JPG, PNG, WebP).' };
-  }
-  const files = Array.from(repairFileInput.files);
-  const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
-  if (files.length > MAX_UPLOAD_FILES) {
-    return { ok: false, message: `Puoi allegare al massimo ${MAX_UPLOAD_FILES} foto per invio.` };
-  }
-  if (totalBytes > MAX_UPLOAD_BYTES) {
-    return { ok: false, message: 'Le foto superano il limite di 5 MB totali. Riduci il numero o la dimensione.' };
-  }
-  const mb = (totalBytes / (1024 * 1024)).toFixed(1);
-  return {
-    ok: true,
-    message: `${files.length} ${files.length === 1 ? 'foto selezionata' : 'foto selezionate'} (${mb} MB): ${files.map((f) => f.name).join(', ')}`,
-  };
-}
-
-if (repairFileInput && repairFileInfo) {
-  repairFileInput.addEventListener('change', () => {
-    const check = validateRepairFiles();
-    repairFileInfo.textContent = check.message;
-  });
-}
-
 if (rentalStartInput && rentalEndInput) {
   rentalStartInput.addEventListener('change', () => {
     rentalEndInput.min = rentalStartInput.value || '';
   });
+}
+
+function showFormConfirmation(form) {
+  const tabKey = form.dataset.tabKey || 'domande';
+  const copy = FORM_CONFIRMATION_COPY[tabKey] || FORM_CONFIRMATION_COPY.domande;
+  const panel = form.closest('.contact-panel');
+  if (!panel) return;
+
+  const existing = panel.querySelector('.form-confirmation');
+  if (existing) existing.remove();
+
+  const card = document.createElement('div');
+  card.className = 'form-confirmation';
+  card.setAttribute('role', 'status');
+  card.setAttribute('aria-live', 'polite');
+
+  const kicker = document.createElement('p');
+  kicker.className = 'form-confirmation-kicker';
+
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(svgNs, 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('fill', 'none');
+  icon.setAttribute('stroke', 'currentColor');
+  icon.setAttribute('stroke-width', '2.2');
+  icon.setAttribute('stroke-linecap', 'round');
+  icon.setAttribute('stroke-linejoin', 'round');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('class', 'form-confirmation-icon');
+  const path = document.createElementNS(svgNs, 'path');
+  path.setAttribute('d', 'M20 6 9 17l-5-5');
+  icon.appendChild(path);
+
+  const kickerText = document.createElement('span');
+  kickerText.textContent = 'Invio confermato';
+  kicker.appendChild(icon);
+  kicker.appendChild(kickerText);
+
+  const title = document.createElement('h3');
+  title.className = 'form-confirmation-title';
+  title.tabIndex = -1;
+  title.textContent = copy.title;
+
+  const body = document.createElement('p');
+  body.className = 'form-confirmation-body';
+  body.textContent = copy.body;
+
+  const actions = document.createElement('div');
+  actions.className = 'form-confirmation-actions';
+  const resetBtn = document.createElement('button');
+  resetBtn.type = 'button';
+  resetBtn.className = 'btn btn-secondary';
+  resetBtn.textContent = 'Invia un’altra richiesta';
+  resetBtn.addEventListener('click', () => {
+    card.remove();
+    form.hidden = false;
+    const firstInput = form.querySelector('input:not([type="hidden"]):not(.hp-field), select, textarea');
+    if (firstInput) firstInput.focus();
+  });
+  actions.appendChild(resetBtn);
+
+  card.appendChild(kicker);
+  card.appendChild(title);
+  card.appendChild(body);
+  card.appendChild(actions);
+
+  form.hidden = true;
+  form.insertAdjacentElement('afterend', card);
+  title.focus();
 }
 
 contactForms.forEach((form) => {
@@ -196,76 +241,38 @@ contactForms.forEach((form) => {
   const defaultBtnLabel = submitBtn ? submitBtn.textContent : '';
 
   form.addEventListener('submit', async (event) => {
+    event.preventDefault();
     if (!statusEl) return;
 
+    statusEl.classList.remove('is-error');
+
     if (!form.reportValidity()) {
-      event.preventDefault();
+      statusEl.classList.add('is-error');
       statusEl.textContent = 'Compila tutti i campi obbligatori prima di inviare.';
       return;
     }
 
     if (form.contains(rentalStartInput) && rentalStartInput && rentalEndInput) {
       if (rentalEndInput.value && rentalStartInput.value && rentalEndInput.value < rentalStartInput.value) {
-        event.preventDefault();
+        statusEl.classList.add('is-error');
         statusEl.textContent = 'La data di fine noleggio deve essere uguale o successiva alla data di inizio.';
         return;
       }
     }
 
-    if (form.contains(repairFileInput)) {
-      const fileCheck = validateRepairFiles();
-      if (!fileCheck.ok) {
-        event.preventDefault();
-        statusEl.textContent = fileCheck.message;
-        return;
-      }
-    }
-
-    if (!FORMSUBMIT_TARGET) {
-      event.preventDefault();
+    if (!WEB3FORMS_ACCESS_KEY) {
+      statusEl.classList.add('is-error');
       statusEl.textContent =
-        'Invio non ancora attivato: imposta FORMSUBMIT_TARGET in main.js con la tua email (o codice FormSubmit) per ricevere le richieste.';
+        'Invio non ancora attivo: inserisci WEB3FORMS_ACCESS_KEY in main.js (chiave gratuita da web3forms.com).';
       return;
     }
 
-    const hasFiles = Boolean(
-      form.contains(repairFileInput) &&
-        repairFileInput &&
-        repairFileInput.files &&
-        repairFileInput.files.length > 0
-    );
-
-    // Con allegati foto: invio nativo multipart (richiesto da FormSubmit per i file)
-    if (hasFiles) {
-      form.action = `https://formsubmit.co/${encodeURIComponent(FORMSUBMIT_TARGET)}`;
-      form.method = 'POST';
-
-      let nextInput = form.querySelector('input[name="_next"]');
-      if (!nextInput) {
-        nextInput = document.createElement('input');
-        nextInput.type = 'hidden';
-        nextInput.name = '_next';
-        form.appendChild(nextInput);
-      }
-      const returnUrl = new URL(window.location.href);
-      returnUrl.searchParams.set('inviato', '1');
-      nextInput.value = returnUrl.toString();
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Caricamento foto...';
-      }
-      statusEl.textContent = 'Caricamento foto e invio in corso, attendi qualche secondo...';
-      return;
-    }
-
-    // Senza allegati: invio rapido AJAX JSON senza ricaricare la pagina
-    event.preventDefault();
-
-    const payload = {};
+    const payload = { access_key: WEB3FORMS_ACCESS_KEY };
     const formData = new FormData(form);
     formData.forEach((value, key) => {
-      if (typeof value === 'string') {
+      if (key === 'botcheck') {
+        payload.botcheck = Boolean(value);
+      } else if (typeof value === 'string') {
         payload[key] = value;
       }
     });
@@ -277,7 +284,7 @@ contactForms.forEach((form) => {
     statusEl.textContent = 'Invio della richiesta in corso...';
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FORMSUBMIT_TARGET)}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -287,16 +294,15 @@ contactForms.forEach((form) => {
       });
 
       const result = await response.json().catch(() => null);
-      if (!response.ok || (result && (result.success === false || result.success === 'false'))) {
+      if (!response.ok || !result || result.success !== true) {
         throw new Error(result && result.message ? result.message : 'Errore invio');
       }
 
       form.reset();
-      if (form.contains(repairFileInput) && repairFileInfo) {
-        repairFileInfo.textContent = 'Nessuna foto selezionata (JPG, PNG, WebP).';
-      }
-      statusEl.textContent = 'Richiesta inviata! Ti risponderemo al più presto dal laboratorio.';
+      statusEl.textContent = '';
+      showFormConfirmation(form);
     } catch (error) {
+      statusEl.classList.add('is-error');
       statusEl.textContent =
         'Invio non riuscito in questo momento. Riprova tra poco oppure chiamaci al +39 0471 000 000.';
     } finally {
