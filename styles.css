@@ -1377,17 +1377,20 @@
   text-transform: uppercase;
 }
 
+/* keep */
 .status-disponibile {
   background-color: var(--color-sidebar);
   color: var(--color-on-dark);
 }
 
+/* keep */
 .status-riservata {
   background-color: var(--color-bg-subtle);
   color: var(--color-text);
   border: var(--border-thin) solid var(--color-grid-cross);
 }
 
+/* keep */
 .status-venduta {
   background-color: var(--color-bg-subtle);
   color: var(--color-text-subtle);
